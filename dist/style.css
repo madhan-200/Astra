@@ -1,0 +1,124 @@
+@font-face{font-family:DM;src:url(DMSans_400Regular.ttf)}@font-face{font-family:DM;src:url(DMSans_700Bold.ttf);font-weight:700}
+@font-face{font-family:Tamil;src:url(NotoSansTamil-Regular.ttf)}@font-face{font-family:Tamil;src:url(NotoSansTamil-Bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+:root{--teal:#00796b;--dark:#102f34;--line:#dce7e5;--muted:#53696d;--soft:#e3f7f2;font:16px DM,Tamil,sans-serif;color:var(--dark);background:#f7faf9}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:min(1160px,90%);margin:0 auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.foot,.topline,.row,.case,.values,.net,.foot span,.location{display:flex;align-items:center}
+.bar,.foot,.topline,.case{justify-content:space-between;gap:15px}
+.bar{min-height:88px}
+button,textarea,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;background:transparent;border-radius:13px;font-weight:700;line-height:1.4;min-height:46px;padding:10px 17px;transition:background-color .15s,box-shadow .18s,transform .18s}
+button:hover{background:#edf6f5}button:active{transform:scale(.98)}button:disabled{opacity:.6;cursor:progress}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #257fcd;outline-offset:3px}
+svg{height:1.32em;width:1.32em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.brand{padding:0;color:#073e3b;letter-spacing:-1.4px;font-size:2rem;gap:10px}
+.brand:hover{background:none}.brand img{width:39px}
+nav,.switch{display:flex;align-items:center;gap:5px}
+nav button{color:#52666a;font-size:1rem}
+nav .on{color:#006d60;background:var(--soft)}
+.switch{border:1px solid var(--line);background:#f4f8f7;padding:4px;border-radius:13px;gap:2px}
+.switch button{min-height:35px;font-size:.9rem;border-radius:9px;padding:6px 13px}
+.switch .on{color:white;background:var(--teal)}
+main{outline:none;padding:clamp(24px,4vh,46px) 0 40px}
+.hero{background:linear-gradient(110deg,#e1f8f1,#d1f4e6 54%);border-radius:29px;overflow:hidden;position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(385px,34vw,436px)}
+.art{position:absolute;inset:0 0 0 auto;width:56%;background:url(nalam.png) no-repeat bottom right/cover;mask-image:linear-gradient(90deg,transparent,#000 16%);z-index:-1}
+.intro{padding:44px 0 44px 5%;width:53%}
+.location,.eyebrow{font-weight:700;font-size:.96rem;gap:6px;color:#07685e}
+h1,h2,h3,p,dl{margin:0}
+.intro h1{font-size:clamp(3.6rem,5.7vw,5rem);line-height:1.08;letter-spacing:-.065em;margin:21px 0 14px;color:#073936}
+em{color:#00977e;font-style:normal}
+p,.case{color:#415e60;line-height:1.6}
+.intro p{font-size:clamp(1.13rem,1.6vw,1.375rem);letter-spacing:-.02em;line-height:1.5;color:#345755}
+.row{gap:12px;flex-wrap:wrap}
+.intro .row{margin-top:32px;gap:16px}
+.primary{background:var(--teal);color:white;border:1px solid transparent;box-shadow:0 4px 9px #006d5b1c;min-height:50px}
+.primary:hover{background:#006257;box-shadow:0 5px 14px #00645530}
+.listen,.light,.choice,.outline{background:white;border:1px solid var(--line)}
+.listen,.outline,.link{color:#006f62}.listen{background:#ffffffb8;border-color:#a0cfc6}
+.intro button{min-height:62px;font-size:1.14rem;border-radius:15px;padding:14px 24px;gap:11px}
+.quick{margin:36px 0 18px;font-size:1.55rem;letter-spacing:-.04em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;min-height:122px;justify-content:flex-start;padding:22px;gap:18px;text-align:left;box-shadow:0 3px 6px #153c3604}
+.card:hover{background:white;transform:translateY(-3px);box-shadow:0 6px 18px #153c3610;border-color:#a0cfc6}
+.tile{height:60px;width:60px;border-radius:18px;display:grid;place-items:center;flex-shrink:0}
+.tile svg{width:30px;height:30px}
+.time{background:#ddf6f0;color:#007c70}.book{background:#efebff;color:#6956b4}.sos{background:#ffebea;color:#d04444}
+.card strong{display:block;font-size:1.21rem;letter-spacing:-.025em}
+small{display:block;color:var(--muted);font-size:.94rem;font-weight:400;margin-top:5px}
+footer{margin-top:auto}
+.foot{padding:19px 0;min-height:77px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.foot span{gap:8px}.foot svg{color:var(--teal)}.foot .net{margin-left:auto;margin-right:12px}.net b{font-weight:400}
+.foot .link{padding:6px;min-height:38px}.red,.red svg{color:#b62b36}
+.panel,dialog{background:white;padding:clamp(22px,4vw,48px);border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 30px #1a373709;max-width:820px;margin:auto}
+.panel h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em;line-height:1.2;margin:18px 0 10px}
+.panel p,dialog p{font-size:1.07rem;margin-bottom:22px}
+.panel h3{margin:24px 0 12px;letter-spacing:-.02em}
+.panel .listen{min-height:40px;font-size:.94rem}
+.choice{min-height:52px;border-radius:14px}
+.chosen{color:#00695f;background:var(--soft);border-color:var(--teal)}
+.box{background:#eff8f6;padding:18px 21px;border-radius:15px;margin:18px 0 0;line-height:1.55}
+.box h3,.case h3{margin:0 0 6px;color:var(--dark)}
+.box p{margin:7px 0 0}
+.bottom{border-top:1px solid var(--line);padding-top:22px;margin-top:26px}
+.bottom .primary{margin-left:auto}
+.scan{margin:14px 0 0;padding-left:4px}
+label{display:flex;align-items:flex-start;gap:12px;line-height:1.6;cursor:pointer;padding:10px 0}
+input{accent-color:var(--teal);width:21px;height:21px;flex-shrink:0;margin:2px 0}
+textarea{width:100%;border:1px solid #9eb7b4;min-height:115px;line-height:1.5;resize:vertical;padding:16px;border-radius:12px;font-size:1.15rem}
+.tools{margin-top:10px}
+.values{justify-content:space-around;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+dl{display:grid;grid-template-columns:1fr 1.65fr;font-size:1.07rem;line-height:1.6;margin-bottom:18px}
+dt,dd{padding:12px 0;margin:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+dt{color:var(--muted);padding-right:10px}dd{font-weight:700}
+.case{border-top:1px solid var(--line);padding:16px 0;flex-wrap:wrap}
+.case small{margin-bottom:6px}
+.call{padding:25px;background:#163f44;color:white;text-align:center;border-radius:22px;margin-top:14px}
+.call .row{justify-content:center;margin-top:16px}.call button{color:var(--dark)}#camLabel svg{vertical-align:middle;margin-right:8px}
+video{width:100%;max-height:270px;border-radius:15px;transform:scaleX(-1)}
+dialog{max-width:min(92vw,520px);color:var(--dark);padding:28px}
+dialog::backdrop{background:#082d32a6;backdrop-filter:blur(3px)}
+dialog h2{margin:16px 0 10px}
+#toast:not(:empty){position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#102f34;color:white;padding:16px 22px;border-radius:15px;box-shadow:0 5px 20px #102f3433;width:max-content;max-width:90vw;z-index:2}
+:lang(ta) h1,:lang(ta) h2,:lang(ta) h3,:lang(ta) p,:lang(ta) strong{letter-spacing:0;line-height:1.6}
+html[lang=ta] .intro h1{font-size:clamp(2.1rem,4.5vw,3.65rem);margin:14px 0}
+html[lang=ta] .intro p,html[lang=ta] .card strong{font-size:1.03rem}
+html[lang=ta] .intro button,html[lang=ta] nav button{font-size:.94rem;padding:10px 12px}
+@media(max-width:1100px){
+.wrap{width:93%}.intro{padding-left:4%;width:54%}.art{width:54%;background-position:50% bottom;background-size:auto 100%}
+.cards{gap:14px}.card{padding:17px;gap:13px}.card strong{font-size:1.1rem}.tile{width:48px;height:48px;border-radius:15px}
+.intro button{padding:12px 17px;font-size:1.04rem}
+}
+@media(max-width:900px){
+.bar{flex-wrap:wrap;padding:14px 0 10px;gap:9px}nav{order:3;flex:1 0 100%;justify-content:center}nav button{flex:1}
+.card{align-items:flex-start;flex-direction:column;gap:12px}
+.intro{width:55%}.art{width:49%;background-size:100% auto}.hero{min-height:330px}
+.intro p{font-size:1.03rem}.intro .row{gap:8px}.intro button{min-height:50px;font-size:1rem;padding:10px 14px}
+.foot{gap:8px;flex-wrap:wrap}
+}
+@media(max-width:720px){
+.wrap{width:92%}.brand{font-size:1.55rem;gap:6px}.brand img{width:32px}
+.bar{padding-top:10px}.switch button{padding:6px 10px}
+nav button,html[lang=ta] nav button{font-size:.85rem;flex-direction:column;gap:4px;padding:7px 2px;min-height:57px}
+html[lang=ta] nav button{font-size:.76rem}
+main{padding:18px 0 24px}.hero{display:block;border-radius:22px;background:linear-gradient(#e4faf2,#d1f4e6 50%)}
+.intro{width:100%;padding:25px 5% 0;text-align:center}.location,.intro .row{justify-content:center}
+.location{font-size:.85rem}.intro h1{font-size:clamp(2.5rem,11vw,3.6rem);margin:13px 0 8px}
+.intro p{font-size:1rem}.intro .row{margin-top:18px;gap:10px}.intro button{font-size:.95rem;gap:7px;padding:11px 13px}
+.art{position:relative;mask-image:linear-gradient(transparent,#000 12%);width:100%;height:clamp(175px,55vw,285px);background-size:cover;background-position:50% 27%}
+.hero{display:flex;flex-direction:column-reverse}
+.cards{grid-template-columns:1fr;gap:12px}.card{flex-direction:row;align-items:center;min-height:92px;border-radius:16px}
+.quick{font-size:1.32rem;margin:23px 0 13px}
+.foot{justify-content:center;text-align:center;font-size:.82rem;gap:5px 18px}.foot span:first-child{justify-content:center;flex:1 0 100%}.foot .net{margin:0}
+dl{display:block}dt{padding-bottom:0;border:0;font-size:.94rem}dd{padding-top:3px}
+.panel{padding:18px}.bottom .primary{margin-left:0}.bottom button{flex:auto}
+.panel .row{gap:9px}.panel button{padding:10px 13px}
+.panel p,dialog p{font-size:1rem}.box{padding:14px}.case h3{font-size:1.1rem}
+}
+@media(max-width:370px){.intro .row button{font-size:.9rem;padding:9px}.intro .row{gap:6px}.intro p{font-size:.93rem}}
+@media print{header,footer,button,.bottom,.listen,#toast{display:none!important}.panel{padding:0;border:0;box-shadow:none}main:after{content:"Nalam | Fictional portfolio visit. No medical advice or prescription."}}
+
+@media(max-width:400px){html[lang=en] .intro .row{gap:7px}html[lang=en] .intro .row button{padding:10px 9px;font-size:.92rem}}
+@media(max-width:720px){.hero .art{max-height:355px;height:57vw}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
