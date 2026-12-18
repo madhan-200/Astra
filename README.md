@@ -1,5 +1,7 @@
 # Nalam | Rural telemedicine kiosk
 
+[Try the live portfolio demo](https://nalam-kiosk.vercel.app/)
+
 A bilingual, software-only portfolio prototype by Madhankumar S. The sample setting is Cuddalore, Tamil Nadu. A visitor can try the patient, doctor and ASHA roles in a single browser tab.
 
 **Fictional examples only.** This simulation offers no medical advice, diagnosis, prescriptions, emergency dispatch, real appointments or connection to eSanjeevani. It cannot identify a medical emergency. For a real emergency in India, call 112 from a phone. There is no need to make a real call during the demonstration.
@@ -26,7 +28,7 @@ On Windows you can also run this with `py` instead of `python`. Open [the local 
 
 ## Publish on Vercel
 
-Use a personal [Vercel Hobby account](https://vercel.com/docs/plans/hobby) within its free limits. The ZIP includes vercel.json. The web root is dist and there is no build step. Do not enter billing details or enable paid resources for this demo.
+Use a personal [Vercel Hobby account](https://vercel.com/docs/plans/hobby) within its free limits. The ZIP includes vercel.json. Vercel runs the Node.js tests before serving the static dist directory. Do not enter billing details or enable paid resources for this demo.
 
 With Node.js LTS and npm available, open a terminal in the extracted folder containing vercel.json. On Windows, use Command Prompt if PowerShell blocks npm scripts. Run these commands one at a time.
 
@@ -36,11 +38,17 @@ With Node.js LTS and npm available, open a terminal in the extracted folder cont
 
 Follow the browser sign-in. Choose your personal Hobby scope, create a new project named nalam-kiosk and use the current directory. If prompted for a framework, choose Other. Verify the preview first. The final command publishes a production URL you can include in your portfolio. Open it in a fresh tab and repeat the demo. Do not share a preview link that requires your account.
 
-Alternatively, commit the extracted folder to a new Git repository and import it at [Vercel New Project](https://vercel.com/new). Select Other, leave build command empty and select dist as the output directory. You only need one deployment method.
+Alternatively, commit the extracted folder to a new Git repository and import it at [Vercel New Project](https://vercel.com/new). Select Other, use the build command from vercel.json and select dist as the output directory. You only need one deployment method.
 
 ## How the AI works
 
 The browser classifies short spans of text using nearest neighbours, character trigrams, whole words and cosine similarity against small, hand-written Tamil, English and transliterated examples. It suggests up to eight symptom categories. Its threshold is a demo heuristic. It can misread wording and negation. Only tapped labels appear as confirmed symptoms. The original text is preserved separately. The summary uses a template. No large language model, clinical triage, inference about disease or autonomous routing is involved.
+
+### Symptom confirmation in version 1.1
+
+Try “No fever but I have a cough”, “காய்ச்சல் இல்லை, இருமல் இருக்கு” and “Kaichal irukku, irumal illa”. The first two should suggest Cough and the last one should suggest Fever. Each suggestion still requires a tap. The interface shows which words it interpreted as absent, and asks for clarification when a label appears both present and absent. If an edit conflicts with a selection, remove it or explicitly confirm it before continuing.
+
+The rules cover common English phrases, Tamil and transliterated Tamil. They can misread complex lists, changes over time, spelling variants and statements about other people. The original text remains available to review in the demo. Use fictional data only.
 
 ## Limits and safeguards
 
@@ -52,7 +60,7 @@ The browser classifies short spans of text using nearest neighbours, character t
 
 ## Verify and modify
 
-Run `node --test tests.cjs` with Node.js 20 or newer. The tests cover 14 example model inputs and a simulated offline asset fallback. They do not validate clinical accuracy. Check voice and camera separately on the target device. Denying either permission should still allow a typed visit.
+Run `node --test tests.cjs` with Node.js 20 or newer. The suite covers the original examples and simulated offline fallback, 50 labelled sentences, additional language cases and event-handler tests for confirmation and ASHA sharing. Vercel runs it before deployment. See the [evaluation](tests/RESULTS.md) for the scope and limitations. Check voice and camera separately on the target device. Denying either permission should still allow a typed visit.
 
 | File | Purpose |
 | --- | --- |

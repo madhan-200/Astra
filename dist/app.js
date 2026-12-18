@@ -122,9 +122,24 @@ function summary(v){
  const fields=[[t('Patient','நோயாளர்'),info(v)],[t('Patient’s words','நோயாளியின் வார்த்தைகள்'),v.text],[t('Confirmed symptoms','உறுதியான அறிகுறிகள்'),v.tags.map(i=>tr(symptoms[i])).join(', ')],[t('Duration','காலம்'),tr(durations[v.duration])],[t('ASHA consent','ஆஷா ஒப்புதல்'),v.share?t('Yes','ஆம்'):t('No','இல்லை')]]
  return `<dl>${fields.filter(p=>p[1]).map(([k,val])=>`<dt>${k}</dt><dd>${esc(val)}</dd>`).join('')}</dl>${v.vitals?`<small>${t('Simulated readings','மாதிரி அளவீடுகள்')}</small>${readings()}`:''}`
 }
+// Suggestions are provisional. Never infer a confirmed label from text alone.
+function checkSelections(d,result){
+ return d.tags.filter(id=>result.negated.includes(id)||result.uncertain.includes(id)||d.recheck?.includes(id))
+}
 function showSuggestions(){
- const d=state.draft, list=predict(d.text).filter(i=>!d.tags.includes(i))
- $('#suggestions').innerHTML=list.length?`<div class="box row">${icon('spark')}${t('AI suggestions · Tap to confirm','AI பரிந்துரை · உறுதிசெய்யத் தொடவும்')}${list.map(i=>btn('tag:'+i,tr(symptoms[i]))).join('')}</div>`:''
+ const d=state.draft,result=analyze(d.text)
+ const list=result.present.filter(i=>!d.tags.includes(i))
+ const names=ids=>ids.map(i=>tr(symptoms[i])).join(', ')
+ const conflicts=checkSelections(d,result)
+ const hints=[]
+ if(list.length)hints.push(`<div class="box row">${icon('spark')}${t('AI suggestions · Tap to confirm','AI பரிந்துரை · உறுதிசெய்யத் தொடவும்')}${list.map(i=>btn('tag:'+i,tr(symptoms[i]))).join('')}</div>`)
+ if(result.negated.length)hints.push(`<div class="interpretation">${t('Read as absent','இல்லை எனப் புரிந்தவை')} · <strong>${names(result.negated)}</strong></div>`)
+ if(result.uncertain.length)hints.push(`<div class="interpretation">${t('Do you have these symptoms?','இந்த அறிகுறிகள் உள்ளனவா?')} <strong>${names(result.uncertain)}</strong>. ${t('Edit your words or select only what applies below.','விவரங்களைத் திருத்தவும் அல்லது பொருந்துவதை மட்டும் கீழே தேர்ந்தெடுக்கவும்.')}</div>`)
+ if(conflicts.length)hints.push(`<div class="box review"><strong>${t('Check your selection','தேர்வைச் சரிபார்க்கவும்')} · ${names(conflicts)}</strong>
+  <p>${t('Your selection may differ from your words. Edit the text, remove these choices or confirm you want to keep them.','உங்கள் தேர்வும் உரையும் வேறுபடலாம். உரையைத் திருத்தவும், தேர்வை நீக்கவும் அல்லது உறுதிப்படுத்தவும்.')}</p>
+  ${btn('remove-conflicts',t('Remove these choices','இந்தத் தேர்வுகளை நீக்கவும்'),'','outline')}
+  ${check('reviewed',t('Keep these choices. I checked them.','சரிபார்த்துவிட்டேன். இந்தத் தேர்வுகளை வைத்திருக்கவும்.'))}</div>`)
+ $('#suggestions').innerHTML=hints.join('')
 }
 const visit=()=>state.visits.find(v=>v.id===selected)
 const meta=v=>`#${String(v.id).padStart(3,'0')} · ${new Date(v.time).toLocaleString(t('en-IN','ta-IN'),{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})}`
@@ -215,7 +230,11 @@ function record(){
 }
 document.addEventListener('input',e=>{
  const el=e.target,d=state.draft
- if(el.id==='notes'){d.text=el.value;showSuggestions()}
+ if(el.id==='notes'){
+  const before=predict(d.text),after=predict(el.value)
+  d.recheck=d.tags.filter(i=>!after.includes(i)&&(before.includes(i)||d.recheck?.includes(i)))
+  d.text=el.value;d.reviewed=false;showSuggestions()
+ }
  else if(el.dataset.key){d[el.dataset.key]=el.checked;if(el.dataset.key==='vitals')render()}
  else if(el.name==='task')visit().task=Number(el.value)
  save()
@@ -247,14 +266,24 @@ document.addEventListener('click',e=>{
  case 'discard':state.draft=null;return go('home')
  case 'patient':d.patient=i;d.scan=false;break
  case 'scan':d.patient??=0;d.scan=true;break
- case 'tag':d.tags=d.tags.includes(i)?d.tags.filter(x=>x!==i):[...d.tags,i];break
- case 'example':d.text=t('I have a fever and my head hurts.','எனக்கு காய்ச்சல் மற்றும் தலைவலி.');d.tags=[];break
+ case 'tag':
+   d.tags=d.tags.includes(i)?d.tags.filter(x=>x!==i):[...d.tags,i]
+   d.recheck=d.recheck?.filter(x=>x!==i);d.reviewed=false;break
+ case 'remove-conflicts':{
+   const conflicts=checkSelections(d,analyze(d.text))
+   d.tags=d.tags.filter(i=>!conflicts.includes(i));d.recheck=[];d.reviewed=false;break
+ }
+ case 'example':d.text=t('I have a fever and my head hurts.','எனக்கு காய்ச்சல் மற்றும் தலைவலி.');d.tags=[];d.recheck=[];d.reviewed=false;break
  case 'duration':d.duration=i;break
  case 'back':d.confirmed=false;d.step--;return go('intake')
  case 'next':
    if(rec)return notify(t('Finish speaking first.','முதலில் பேசி முடிக்கவும்.'))
    if(!d.step&&(d.patient===null||!d.consent))return notify(t('Choose a demo patient and accept the first checkbox.','நோயாளியைத் தேர்வு செய்து முதல் பெட்டியில் ஒப்புதல் அளிக்கவும்.'))
    if(d.step===1&&!d.tags.length&&!d.text.trim())return notify(t('Add a symptom to continue.','ஒரு அறிகுறியைச் சேர்க்கவும்.'))
+   if(d.step===1&&!d.reviewed&&checkSelections(d,analyze(d.text)).length){
+    $('[data-key="reviewed"]').focus()
+    return notify(t('Check the highlighted choices first.','முதலில் குறிக்கப்பட்ட தேர்வுகளைச் சரிபார்க்கவும்.'))
+   }
    if(d.step===2&&d.duration===null)return notify(t('Choose a duration.','கால அளவைத் தேர்ந்தெடுக்கவும்.'))
    d.step++;return go('intake')
  case 'submit':

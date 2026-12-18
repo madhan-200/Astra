@@ -122,3 +122,7 @@ dl{display:block}dt{padding-bottom:0;border:0;font-size:.94rem}dd{padding-top:3p
 @media(max-width:400px){html[lang=en] .intro .row{gap:7px}html[lang=en] .intro .row button{padding:10px 9px;font-size:.92rem}}
 @media(max-width:720px){.hero .art{max-height:355px;height:57vw}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+.interpretation{margin-top:14px;color:#345755;line-height:1.65;overflow-wrap:anywhere}
+.review{background:#fff7e6;border:1px solid #dcb968;color:#583d14;overflow-wrap:anywhere}
+.review p{margin:10px 0 14px;color:#584425}
+.review label{margin-top:8px}
